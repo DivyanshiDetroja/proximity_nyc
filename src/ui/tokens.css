@@ -1,0 +1,311 @@
+:root {
+  --bg: #100c1a;
+  --ink: #efe9dd;
+  --ink-dim: #8c86a0;
+  --ink-faint: #5b566e;
+  --line: #2a2540;
+  --spark-a: #ffd29a;
+  --spark-b: #ff9e5c;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Mono', ui-monospace, monospace;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* leaflet dark restyle */
+.leaflet-container {
+  background: var(--bg);
+  font-family: 'Space Mono', monospace;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: none !important;
+  margin: 14px !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(20, 16, 30, 0.85) !important;
+  color: #cfc9da !important;
+  border: 1px solid var(--line) !important;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(40, 34, 60, 0.95) !important;
+  color: #fff !important;
+}
+.leaflet-control-attribution {
+  background: rgba(16, 12, 26, 0.55) !important;
+  color: #5b566e !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #7a7490 !important;
+}
+
+/* venue marker dots */
+.vdot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vdot.ok {
+  background: var(--spark-a);
+  border: 1px solid rgba(255, 210, 154, 0.95);
+  box-shadow: 0 0 10px 2px rgba(255, 158, 92, 0.5);
+}
+.vdot.no {
+  background: #34232e;
+  border: 1px solid #7a4a55;
+  box-shadow: 0 0 0 5px rgba(122, 74, 85, 0.1);
+}
+.beckon .vdot.ok {
+  animation: beck 1s ease-in-out infinite;
+}
+@keyframes beck {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.55); }
+}
+
+/* venue tooltips */
+.leaflet-tooltip.vtip {
+  background: rgba(16, 12, 26, 0.82);
+  border: 1px solid var(--line);
+  color: #cfc9da;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 7px;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.leaflet-tooltip.vtip::before {
+  display: none;
+}
+.vtip .vt {
+  color: #6f6985;
+  text-transform: uppercase;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  margin-left: 6px;
+}
+.vtip.no .vn {
+  color: #bd8a93;
+}
+
+/* hud */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.mark {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.pulsedot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spark-a);
+  box-shadow: 0 0 10px 1px var(--spark-a);
+  animation: beat 2.4s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.hud-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.0;
+  margin: 9px 0 5px;
+}
+.sub {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  max-width: 330px;
+  line-height: 1.55;
+}
+
+/* strip (bottom bar) */
+.strip {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.stats {
+  display: flex;
+  gap: 34px;
+}
+.stat .k {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.stat .v {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 28px;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+.stat.m .v {
+  color: var(--spark-a);
+}
+
+/* controls */
+.controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 22px;
+  align-items: flex-end;
+}
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 132px;
+}
+.ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.ctrl label span {
+  color: var(--ink);
+}
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #3a3550;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 210, 154, 0.5);
+  border-radius: 5px;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spark-a);
+  box-shadow: 0 0 8px 1px rgba(255, 158, 92, 0.6);
+  border: none;
+}
+input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: var(--spark-a);
+  box-shadow: 0 0 8px 1px rgba(255, 158, 92, 0.6);
+}
+.btn {
+  pointer-events: auto;
+  background: transparent;
+  border: 1px solid #2f2a45;
+  color: #bdb7cc;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  height: 34px;
+}
+.btn:hover {
+  border-color: #4a4368;
+  color: #fff;
+}
+.btn:focus-visible {
+  outline: 2px solid rgba(255, 210, 154, 0.5);
+  outline-offset: 2px;
+}
+
+/* toast */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%) translateY(8px);
+  max-width: 430px;
+  background: rgba(20, 16, 30, 0.93);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--spark-b);
+  color: #d9d3e2;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.35s;
+  pointer-events: none;
+  z-index: 20;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast b {
+  color: var(--spark-a);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsedot { animation: none; opacity: 0.8; }
+  .beckon .vdot.ok { animation: none; }
+  .toast { transition: none; }
+}
+
+@media (max-width: 680px) {
+  .hud-title { font-size: 26px; }
+  .sub { max-width: 240px; }
+  .strip { flex-direction: column; align-items: stretch; gap: 16px; }
+  .stats { gap: 18px; }
+  .stat .v { font-size: 22px; }
+  .controls { flex-wrap: wrap; }
+  .ctrl { width: 46%; }
+}
